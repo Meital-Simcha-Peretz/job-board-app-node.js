@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>לוח משרות</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div>
+            <p class="eyebrow">מערכת ניהול משרות</p>
+            <h1>לוח משרות</h1>
+        </div>
+        <div class="session-card">
+            <span id="sessionStatus">לא מחובר</span>
+            <button id="logoutBtn" class="icon-button hidden" type="button" title="התנתקות" aria-label="התנתקות">⎋</button>
+        </div>
+    </header>
+
+    <main class="layout">
+        <section class="panel auth-panel" aria-labelledby="authTitle">
+            <div class="section-heading">
+                <h2 id="authTitle">מפרסם</h2>
+                <div class="tabs" role="tablist" aria-label="פעולות מפרסם">
+                    <button class="tab active" data-auth-mode="login" type="button">כניסה</button>
+                    <button class="tab" data-auth-mode="register" type="button">הרשמה</button>
+                </div>
+            </div>
+
+            <form id="authForm" class="form-grid">
+                <label>
+                    אימייל
+                    <input id="emailInput" type="email" autocomplete="email" required>
+                </label>
+                <label>
+                    סיסמה
+                    <input id="passwordInput" type="password" autocomplete="current-password" required>
+                </label>
+                <label class="register-only hidden">
+                    טלפון
+                    <input id="phoneInput" type="tel" autocomplete="tel">
+                </label>
+                <label class="register-only hidden">
+                    טלפון נוסף
+                    <input id="additionalPhoneInput" type="tel">
+                </label>
+                <button class="primary-action" type="submit">כניסה</button>
+            </form>
+        </section>
+
+        <section class="panel" aria-labelledby="filtersTitle">
+            <div class="section-heading">
+                <h2 id="filtersTitle">חיפוש וסינון</h2>
+                <button id="refreshBtn" class="icon-button" type="button" title="רענון" aria-label="רענון">↻</button>
+            </div>
+            <div class="filters">
+                <label>
+                    טקסט חופשי
+                    <input id="searchInput" type="search" placeholder="חברה או תיאור">
+                </label>
+                <label>
+                    קטגוריה
+                    <select id="categoryFilter">
+                        <option value="">כל הקטגוריות</option>
+                    </select>
+                </label>
+                <label>
+                    שנות ניסיון
+                    <input id="experienceFilter" type="number" min="0" placeholder="לדוגמה 2">
+                </label>
+            </div>
+        </section>
+
+        <section class="panel editor-panel" aria-labelledby="jobFormTitle">
+            <div class="section-heading">
+                <h2 id="jobFormTitle">פרסום משרה</h2>
+                <button id="cancelEditBtn" class="ghost-action hidden" type="button">ביטול עריכה</button>
+            </div>
+            <form id="jobForm" class="form-grid">
+                <label>
+                    שם חברה
+                    <input id="companyNameInput" required>
+                </label>
+                <label>
+                    קישור ללוגו
+                    <input id="logoInput" type="url" placeholder="https://...">
+                </label>
+                <label>
+                    קטגוריה
+                    <select id="jobCategoryInput" required>
+                        <option value="">בחרי קטגוריה</option>
+                    </select>
+                </label>
+                <label>
+                    שנות ניסיון
+                    <input id="experienceYearsInput" type="number" min="0" required>
+                </label>
+                <label class="wide">
+                    תיאור משרה
+                    <textarea id="descriptionInput" rows="4" required></textarea>
+                </label>
+                <button id="saveJobBtn" class="primary-action" type="submit">שמירת משרה</button>
+            </form>
+
+            <form id="categoryForm" class="inline-form">
+                <label>
+                    קטגוריה חדשה
+                    <input id="newCategoryInput" placeholder="שם קטגוריה">
+                </label>
+                <button class="secondary-action" type="submit">הוספה</button>
+            </form>
+        </section>
+
+        <section class="jobs-section" aria-labelledby="jobsTitle">
+            <div class="section-heading">
+                <div>
+                    <h2 id="jobsTitle">משרות</h2>
+                    <p id="jobsCount" class="muted">טוען משרות...</p>
+                </div>
+            </div>
+            <div id="messageBox" class="message hidden" role="status"></div>
+            <div id="jobsList" class="jobs-list"></div>
+        </section>
+    </main>
+
+    <template id="jobCardTemplate">
+        <article class="job-card">
+            <div class="job-main">
+                <div class="logo-box"></div>
+                <div>
+                    <div class="job-title-row">
+                        <h3></h3>
+                        <span class="category-pill"></span>
+                    </div>
+                    <p class="job-description"></p>
+                    <div class="job-meta"></div>
+                </div>
+            </div>
+            <div class="job-actions">
+                <button class="icon-button edit-job" type="button" title="עריכה" aria-label="עריכה">✎</button>
+                <button class="icon-button danger delete-job" type="button" title="מחיקה" aria-label="מחיקה">×</button>
+            </div>
+        </article>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
